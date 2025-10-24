@@ -1,0 +1,212 @@
+/* --- VARIABLES DE COLORES --- */
+:root {
+    --color-oscuro: #6c7e80;
+    --color-secundario: #8a9396;
+    --color-primario: #8e9b97;
+    --color-claro: #f4ebdb;
+    --color-blanco: #f4ebdb;
+}
+
+/* --- ESTILOS GENERALES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-claro);
+    color: var(--color-oscuro);
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    text-align: center;
+    position: relative;
+}
+
+/* H1 encima del video */
+header h1 {
+    font-family: 'Georgia', serif;
+    position: absolute;
+    top: 50%;           /* centra verticalmente */
+    left: 50%;          /* centra horizontalmente */
+    transform: translate(-50%, -50%);
+    color: var(--color-blanco);
+    font-size: 3rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7); /* hace que destaque sobre el video */
+    z-index: 2;         /* se asegura que quede encima del video */
+}
+/* Video detrás del h1 */
+.banner-video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    z-index: 1; /* queda debajo del h1 */
+}
+
+.banner-video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;  /*Para rellenar el contenedor*/
+}
+
+/* --- NAVEGACIÓN --- */
+nav {
+    background-color: var(--color-primario);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    padding: 0.5rem;
+}
+
+nav li {
+    margin: 0.5rem 1rem;
+}
+
+nav a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: var(--color-oscuro);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+}
+
+/* COLUMNA IZQUIERDA: Noticias */
+.noticias {
+    flex: 1 1 250px;
+    background-color: var(--color-blanco);
+    padding: 1rem;
+    border-radius: 10px;
+    min-width: 250px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.noticias h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--color-secundario);
+}
+
+.noticias article {
+    margin-bottom: 1rem;
+}
+
+.noticias a {
+    color: var(--color-primario);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.noticias a:hover {
+    text-decoration: underline;
+}
+
+/* COLUMNA CENTRAL: Galería */
+.galeria-central {
+    flex: 2 1 300px;
+    text-align: center;
+    min-width: 300px;
+
+}
+
+.galeria-central img {
+    width: 90%;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.galeria-central img:hover {
+    transform: scale(1.05);
+}
+
+.galeria-central img h2 {
+    padding: 20px;
+}
+
+/* COLUMNA DERECHA: Más fotos */
+.galeria-derecha {
+    flex: 1 1 250px;
+    text-align: center;
+    min-width: 250px;
+}
+
+.galeria-derecha img {
+    width: 90%;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.galeria-derecha img:hover {
+    transform: scale(1.05);
+}
+
+/* --- PIE DE PÁGINA --- */
+footer {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 20px;
+}
+
+footer img {
+    width: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .contenedor {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .galeria-central img,
+    .galeria-derecha img,
+    .noticias {
+        width: 90%;
+    }
+}
+
+@media (max-width: 500px) {
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav li {
+        margin: 0.5rem 0;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+}
